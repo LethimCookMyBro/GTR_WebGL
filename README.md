@@ -1,4 +1,4 @@
-# 🦎 GODZILLA — Nissan GT-R WebGL Experience
+#GODZILLA — Nissan GT-R WebGL Experience
 
 ![Three.js](https://img.shields.io/badge/Three.js-0.182-black?logo=three.js)
 ![Vite](https://img.shields.io/badge/Vite-7.2-646CFF?logo=vite)
