@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GODZILLA — Nissan GT-R</title>
+  <meta name="description" content="สัมผัสประสบการณ์ Nissan GT-R ในรูปแบบ 3D สุดล้ำ">
+  <link rel="stylesheet" href="/src/styles/godzilla.css">
+</head>
+<body>
+  <!-- THREE.JS CANVAS -->
+  <div id="canvas-container"></div>
+  
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <h1 class="godzilla-title">GODZILLA</h1>
+      <p class="godzilla-subtitle">SUPERCAR KILLER</p>
+      
+      <div class="loading-bar">
+        <div id="loading-fill" class="loading-fill"></div>
+      </div>
+      <p id="loading-status" class="loading-status">กำลังเริ่มต้น...</p>
+      
+      <button id="enter-btn" class="enter-btn" style="display: none;">
+        เข้าสู่ประสบการณ์
+      </button>
+    </div>
+  </div>
+  
+  <!-- APP UI (hidden until loaded) -->
+  <div id="app-ui" class="hidden">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <h1>GODZILLA</h1>
+        <span class="tagline">SUPERCAR KILLER</span>
+      </div>
+      <div class="car-name">
+        <span class="model">NISSAN GT-R R35</span>
+        <span class="year">2017 NISMO</span>
+      </div>
+    </header>
+    
+    <!-- Info Panel (Left) - Thai Description -->
+    <div class="info-panel">
+      <div class="panel-header">
+        <span class="label">NISSAN GT-R R35</span>
+        <h2>GODZILLA</h2>
+      </div>
+      
+      <div class="panel-content">
+        <h3>เกี่ยวกับ GT-R</h3>
+        <p>Nissan GT-R R35 หรือที่รู้จักในชื่อ "Godzilla" เป็นรถซูเปอร์คาร์ระดับตำนานจากประเทศญี่ปุ่น ขุมพลังเครื่องยนต์ VR38DETT V6 ทวินเทอร์โบ ให้กำลังสูงสุด 600 แรงม้า พร้อมระบบขับเคลื่อน 4 ล้อ ATTESA E-TS ที่ทำให้รถคันนี้เป็นนักล่าซูเปอร์คาร์ตัวจริง</p>
+        
+        <div class="specs-grid">
+          <div class="spec">
+            <span class="spec-label">เครื่องยนต์</span>
+            <span class="spec-value">VR38DETT</span>
+          </div>
+          <div class="spec">
+            <span class="spec-label">แรงม้า</span>
+            <span class="spec-value">600 HP</span>
+          </div>
+          <div class="spec">
+            <span class="spec-label">0-100 กม./ชม.</span>
+            <span class="spec-value">2.7 วินาที</span>
+          </div>
+          <div class="spec">
+            <span class="spec-label">แรงบิด</span>
+            <span class="spec-value">652 นิวตัน-เมตร</span>
+          </div>
+          <div class="spec">
+            <span class="spec-label">ความเร็วสูงสุด</span>
+            <span class="spec-value">315 กม./ชม.</span>
+          </div>
+          <div class="spec">
+            <span class="spec-label">เกียร์</span>
+            <span class="spec-value">6 สปีด DCT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Compact Icon Controls (Right) -->
+    <div class="icon-controls">
+      <!-- Camera Button -->
+      <div class="icon-btn-wrapper">
+        <button id="view-mode-btn" class="icon-btn">
+          <span class="icon-emoji" id="view-icon">🚗</span>
+        </button>
+        <div class="icon-tooltip">
+          <span class="tooltip-title">มุมกล้อง</span>
+          <span class="tooltip-value" id="view-name">ภายนอก</span>
+          <span class="tooltip-hint">คลิกเพื่อเปลี่ยน</span>
+        </div>
+      </div>
+      
+      <!-- Car Model Button -->
+      <div class="icon-btn-wrapper">
+        <button id="car-select-btn" class="icon-btn">
+          <span class="icon-emoji">🔄</span>
+        </button>
+        <div class="icon-tooltip">
+          <span class="tooltip-title">เปลี่ยนรุ่นรถ</span>
+          <span class="tooltip-value car-btn-name">Skyline R34</span>
+          <span class="tooltip-hint">คลิกเพื่อสลับ</span>
+        </div>
+      </div>
+      
+      <!-- Color Button -->
+      <div class="icon-btn-wrapper">
+        <button id="color-select-btn" class="icon-btn">
+          <span class="color-swatch" style="background: linear-gradient(45deg, #ff0, #0ff, #f0f);"></span>
+        </button>
+        <div class="icon-tooltip">
+          <span class="tooltip-title">เปลี่ยนสีรถ</span>
+          <span class="tooltip-value color-name">สีเดิม</span>
+          <span class="tooltip-hint">คลิกเพื่อเปลี่ยน</span>
+        </div>
+      </div>
+      
+      <!-- Lights Toggle Button -->
+      <div class="icon-btn-wrapper">
+        <button id="lights-toggle-btn" class="icon-btn">
+          <span class="icon-emoji">💡</span>
+        </button>
+        <div class="icon-tooltip">
+          <span class="tooltip-title">ไฟหน้า/ไฟท้าย</span>
+          <span class="tooltip-value">เปิดอยู่</span>
+          <span class="tooltip-hint">คลิกเพื่อเปิด/ปิด</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom hint -->
+    <div class="bottom-hint">
+      <span>ลากเพื่อหมุน</span>
+      <span>•</span>
+      <span>เลื่อนเพื่อซูม</span>
+    </div>
+  </div>
+  
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
